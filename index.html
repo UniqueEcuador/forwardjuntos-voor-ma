@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ForwardJuntos — Uitgelegd voor Ma</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --paars:#764ba2; --paars2:#5a3780; --paars-licht:#f0e6f8;
+  --groen:#28a745; --groen-licht:#d4edda;
+  --goud:#ffc107; --goud-licht:#fff3cd;
+  --blauw:#2E7DD4; --rood:#dc3545;
+  --text:#2d2d2d; --muted:#666; --bg:#f5f0fc;
+  --white:#ffffff; --r:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+  min-height:100vh;padding:20px;color:var(--text);
+  font-family:'Inter',sans-serif;line-height:1.6;}
+
+/* ── Container ── */
+.container{max-width:860px;margin:0 auto;}
+
+/* ── Header ── */
+header{background:var(--white);padding:44px 40px 36px;border-radius:24px;
+  text-align:center;margin-bottom:24px;
+  box-shadow:0 12px 40px rgba(118,75,162,.25);}
+.header-emoji{font-size:3.5em;margin-bottom:12px;}
+header h1{color:var(--paars);font-family:'Lora',serif;font-size:2.4em;
+  margin-bottom:8px;letter-spacing:-.5px;}
+.header-sub{font-size:1.1em;color:var(--muted);font-style:italic;margin-bottom:16px;}
+.header-greeting{color:var(--paars);font-size:1em;font-weight:500;}
+
+/* ── Progress nav ── */
+.progress-nav{background:var(--white);border-radius:var(--r);padding:16px 24px;
+  margin-bottom:20px;box-shadow:0 4px 16px rgba(118,75,162,.15);
+  display:flex;align-items:center;gap:0;overflow-x:auto;}
+.prog-step{display:flex;flex-direction:column;align-items:center;
+  gap:4px;flex:1;min-width:60px;cursor:pointer;
+  text-decoration:none;transition:transform .2s;}
+.prog-step:hover{transform:translateY(-2px);}
+.prog-dot{width:36px;height:36px;border-radius:50%;
+  background:var(--paars-licht);border:2px solid rgba(118,75,162,.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;transition:all .2s;}
+.prog-step.active .prog-dot{background:var(--paars);
+  box-shadow:0 4px 12px rgba(118,75,162,.4);}
+.prog-label{font-size:9px;color:var(--muted);text-align:center;
+  font-weight:500;letter-spacing:.3px;}
+.prog-line{flex:1;height:2px;background:rgba(118,75,162,.15);
+  min-width:12px;margin-bottom:16px;}
+
+/* ── Tool card ── */
+.tool-card{background:var(--white);border-radius:20px;padding:0;
+  margin-bottom:20px;box-shadow:0 6px 24px rgba(118,75,162,.15);
+  overflow:hidden;transition:transform .2s,box-shadow .2s;}
+.tool-card:hover{transform:translateY(-4px);
+  box-shadow:0 12px 36px rgba(118,75,162,.22);}
+
+.card-header{padding:24px 28px 20px;cursor:pointer;
+  display:flex;align-items:center;gap:16px;}
+.card-icon{width:52px;height:52px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;flex-shrink:0;}
+.icon-twingate{background:linear-gradient(135deg,#1A8C7A,#1ABFA0);}
+.icon-docker{background:linear-gradient(135deg,#0db7ed,#2496ed);}
+.icon-coderabbit{background:linear-gradient(135deg,#ff6b6b,#ee5a24);}
+.icon-fj{background:linear-gradient(135deg,#764ba2,#667eea);}
+.icon-docker-fix{background:linear-gradient(135deg,#dc3545,#c82333);}
+
+.card-title-wrap{flex:1;}
+.card-title{font-family:'Lora',serif;color:var(--paars);
+  font-size:1.5em;margin-bottom:3px;}
+.card-category{font-size:11px;color:var(--muted);letter-spacing:1px;
+  text-transform:uppercase;font-weight:500;}
+.card-chevron{font-size:18px;color:var(--muted);transition:transform .3s;}
+.tool-card.open .card-chevron{transform:rotate(90deg);color:var(--paars);}
+
+.card-body{display:none;padding:0 28px 28px;border-top:1px solid rgba(118,75,162,.08);}
+.tool-card.open .card-body{display:block;}
+
+/* ── Boxes ── */
+.metaphor{background:var(--goud-licht);border-left:4px solid var(--goud);
+  padding:14px 18px;margin:16px 0;border-radius:0 8px 8px 0;
+  font-style:italic;line-height:1.7;}
+.metaphor strong{color:#856404;}
+.why-box{background:var(--groen-licht);border-left:4px solid var(--groen);
+  padding:14px 18px;margin:12px 0;border-radius:0 8px 8px 0;line-height:1.7;}
+.why-box strong{color:#155724;}
+.qa-box{background:var(--paars-licht);border-left:4px solid var(--paars);
+  padding:14px 18px;margin:12px 0;border-radius:0 8px 8px 0;}
+.qa-q{font-style:italic;color:var(--paars2);margin-bottom:6px;font-size:.95em;}
+.qa-a{color:var(--text);line-height:1.65;font-size:.95em;}
+.warning-box{background:#fff3cd;border-left:4px solid #ffc107;
+  padding:14px 18px;margin:12px 0;border-radius:0 8px 8px 0;}
+.warning-box strong{color:#856404;}
+.fix-box{background:#d4edda;border-left:4px solid #28a745;
+  padding:14px 18px;margin:12px 0;border-radius:0 8px 8px 0;}
+.fix-box strong{color:#155724;}
+
+.explanation{line-height:1.8;color:#444;font-size:1em;margin:12px 0;}
+
+/* ── Step list ── */
+.steps{list-style:none;margin:12px 0;}
+.steps li{display:flex;gap:12px;align-items:flex-start;
+  padding:10px 0;border-bottom:1px solid rgba(118,75,162,.06);}
+.steps li:last-child{border-bottom:none;}
+.step-num{width:26px;height:26px;border-radius:50%;
+  background:var(--paars);color:white;font-size:12px;
+  font-weight:700;display:flex;align-items:center;
+  justify-content:center;flex-shrink:0;margin-top:1px;}
+.step-text{font-size:.95em;color:#444;line-height:1.6;}
+code{background:#f4f4f4;padding:2px 6px;border-radius:4px;
+  font-family:'Courier New',monospace;font-size:.88em;color:var(--paars2);}
+
+/* ── ForwardJuntos summary card ── */
+.fj-card{background:var(--white);border:3px solid var(--paars);
+  border-radius:20px;padding:28px;margin-bottom:20px;
+  box-shadow:0 6px 24px rgba(118,75,162,.2);}
+.fj-card h2{font-family:'Lora',serif;color:var(--paars);
+  font-size:1.7em;margin-bottom:16px;}
+.fj-list{list-style:none;margin:16px 0;}
+.fj-list li{padding:10px 0;display:flex;gap:12px;
+  align-items:center;border-bottom:1px solid var(--paars-licht);
+  font-size:1em;}
+.fj-list li:last-child{border-bottom:none;}
+.fj-list .status{font-size:10px;letter-spacing:.5px;text-transform:uppercase;
+  font-weight:600;padding:2px 8px;border-radius:10px;margin-left:auto;}
+.status-ok{background:var(--groen-licht);color:var(--groen);}
+.status-fix{background:#f8d7da;color:#721c24;}
+.status-soon{background:var(--goud-licht);color:#856404;}
+
+/* ── Checklist ── */
+.checklist{margin:12px 0;}
+.check-item{display:flex;align-items:center;gap:10px;
+  padding:8px 0;cursor:pointer;border-bottom:1px solid rgba(118,75,162,.06);}
+.check-item:last-child{border-bottom:none;}
+.check-item input[type=checkbox]{width:18px;height:18px;
+  accent-color:var(--paars);cursor:pointer;}
+.check-item label{font-size:.95em;color:#444;cursor:pointer;flex:1;}
+.check-item.checked label{text-decoration:line-through;color:var(--muted);}
+
+/* ── Progress bar ── */
+.fix-progress{margin:16px 0;}
+.fix-bar-wrap{height:8px;background:rgba(118,75,162,.12);
+  border-radius:20px;overflow:hidden;margin-bottom:6px;}
+.fix-bar{height:100%;border-radius:20px;width:0%;
+  background:linear-gradient(90deg,var(--paars),#667eea);
+  transition:width .4s ease;}
+.fix-label{font-size:11px;color:var(--muted);text-align:right;}
+
+/* ── Footer ── */
+footer{background:var(--white);padding:32px 36px;border-radius:20px;
+  text-align:center;margin-top:20px;
+  box-shadow:0 12px 40px rgba(118,75,162,.2);}
+footer h3{font-family:'Lora',serif;color:var(--paars);
+  font-size:1.4em;margin-bottom:14px;}
+.footer-quote{font-style:italic;color:#444;line-height:1.8;
+  max-width:580px;margin:0 auto 16px;}
+.footer-emoji{font-size:2.8em;margin:14px 0;}
+.footer-meta{color:var(--muted);font-size:.85em;margin-top:12px;}
+
+/* ── Version badge ── */
+.version{position:fixed;bottom:16px;right:16px;
+  background:var(--paars);color:white;
+  font-size:10px;padding:4px 10px;border-radius:20px;
+  font-weight:600;letter-spacing:.5px;z-index:50;
+  box-shadow:0 4px 12px rgba(118,75,162,.4);}
+
+@media(max-width:600px){
+  header{padding:28px 20px;}
+  header h1{font-size:1.8em;}
+  .card-header{padding:18px 20px;}
+  .card-body{padding:0 20px 20px;}
+  .prog-label{display:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <header>
+    <div class="header-emoji">🌉</div>
+    <h1>ForwardJuntos</h1>
+    <p class="header-sub">"Samen vooruit" — een project van Dominique</p>
+    <p class="header-greeting">Ha Ma, dit is waarom ik deze tools gebruik 👇<br>
+    <small style="color:#999;font-size:.85em;">Klik op een onderdeel om het open te klappen</small></p>
+  </header>
+
+  <!-- Progress nav -->
+  <div class="progress-nav">
+    <a class="prog-step active" href="#twingate">
+      <div class="prog-dot">🔐</div>
+      <div class="prog-label">Twingate</div>
+    </a>
+    <div class="prog-line"></div>
+    <a class="prog-step" href="#docker">
+      <div class="prog-dot">📦</div>
+      <div class="prog-label">Docker</div>
+    </a>
+    <div class="prog-line"></div>
+    <a class="prog-step" href="#docker-fix">
+      <div class="prog-dot">🔧</div>
+      <div class="prog-label">Probleem</div>
+    </a>
+    <div class="prog-line"></div>
+    <a class="prog-step" href="#coderabbit">
+      <div class="prog-dot">🐰</div>
+      <div class="prog-label">CodeRabbit</div>
+    </a>
+    <div class="prog-line"></div>
+    <a class="prog-step" href="#forwardjuntos">
+      <div class="prog-dot">🌉</div>
+      <div class="prog-label">Project</div>
+    </a>
+  </div>
+
+  <!-- ── TWINGATE ── -->
+  <div class="tool-card open" id="twingate">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-icon icon-twingate">🔐</div>
+      <div class="card-title-wrap">
+        <div class="card-title">Twingate</div>
+        <div class="card-category">Veiligheid & Privacy</div>
+      </div>
+      <div class="card-chevron">›</div>
+    </div>
+    <div class="card-body">
+      <div class="metaphor">
+        <strong>Stel je voor:</strong> Twingate is zoals een <em>beveiligde sleutel</em> waarmee ik vanuit overal veilig bij mijn computer thuis kan — alsof ik de voordeur openmaak met een speciale pas die alleen ik heb.
+      </div>
+      <p class="explanation">Normaal gesproken kan ik niet zomaar vanaf een andere computer bij mijn eigen werk komen — dat zou ook niet veilig zijn. Twingate zorgt ervoor dat alleen <em>ik</em> (en mensen die ik vertrouw) toegang krijgen tot mijn digitale werkplek. Het bouwt een <strong>privé-tunnel</strong> tussen mijn laptop en de plek waar mijn project staat.</p>
+      <div class="why-box">
+        <strong>🎯 Waarom voor ForwardJuntos?</strong><br>
+        Omdat ForwardJuntos werkt met gevoelige gezondheidsdata van mensen met MS. Twingate zorgt dat alleen bevoegde mensen — ik, Anna bij Brightlands, wetenschappelijk adviseur Kreiter — bij specifieke onderdelen kunnen. Niemand anders. Niet eens per ongeluk.
+      </div>
+      <div class="qa-box">
+        <div class="qa-q">❓ Ma's vraag: "Is dat niet hetzelfde als een VPN?"</div>
+        <div class="qa-a">Inderdaad vergelijkbaar, maar slimmer. Een VPN opent de hele voordeur — Twingate opent alleen de kamer die je nodig hebt. Als iemand mijn wachtwoord steelt, kunnen ze nog steeds nergens in zonder mijn telefoon erbij (twee-staps verificatie).</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── DOCKER ── -->
+  <div class="tool-card" id="docker">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-icon icon-docker">📦</div>
+      <div class="card-title-wrap">
+        <div class="card-title">Docker</div>
+        <div class="card-category">Verpakking & Stabiliteit</div>
+      </div>
+      <div class="card-chevron">›</div>
+    </div>
+    <div class="card-body">
+      <div class="metaphor">
+        <strong>Stel je voor:</strong> Docker is zoals een <em>verhuisdoos</em> waarin al mijn spullen precies zo zitten als ik wil. Waar ik de doos ook neerzet — thuis, bij Anna, op een server — alles werkt hetzelfde.
+      </div>
+      <p class="explanation">Computers zijn net als keukens: iedereen heeft een andere inrichting. Wat op mijn laptop werkt, werkt niet altijd op die van een ander. Docker maakt een <strong>afgesloten pakketje</strong> van mijn project — inclusief alle ingrediënten — zodat het overal identiek draait.</p>
+      <div class="why-box">
+        <strong>🎯 Waarom voor ForwardJuntos?</strong><br>
+        Zodat Anna bij Brightlands, Daniël Kreiter in Maastricht, en Eva Strijbis allemaal exact dezelfde versie van het platform zien — zonder gedoe met "bij mij werkt het wel!" En als ik iets verbeter, krijgt iedereen automatisch de update.
+      </div>
+      <div class="qa-box">
+        <div class="qa-q">❓ Ma's vraag: "Waarom kan dat niet gewoon zonder die doos?"</div>
+        <div class="qa-a">Omdat elke computer anders is, net als elke keuken anders is ingericht. Docker zorgt dat mijn 'keuken' overal identiek is — zelfde messen, zelfde pannen, zelfde recepten. Zonder Docker zou ik elke keer opnieuw moeten instellen op elke nieuwe computer.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── DOCKER PROBLEEM & OPLOSSING ── -->
+  <div class="tool-card" id="docker-fix">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-icon icon-docker-fix">🔧</div>
+      <div class="card-title-wrap">
+        <div class="card-title">Docker werkt niet — wat nu?</div>
+        <div class="card-category">Probleem oplossen · Virtualisatie</div>
+      </div>
+      <div class="card-chevron">›</div>
+    </div>
+    <div class="card-body">
+      <div class="warning-box">
+        <strong>⚠️ Het probleem:</strong> Docker Desktop geeft de melding "Virtualization support not detected". Dit betekent dat de computer nog niet is ingesteld om Docker te laten draaien. Dit is oplosbaar in 4 stappen.
+      </div>
+
+      <div class="metaphor">
+        <strong>Stel je voor:</strong> Docker is een machine die elektriciteit nodig heeft — maar het stopcontact (virtualisatie) staat nog uit in de meterkast (BIOS). Je hoeft alleen de juiste schakelaar om te zetten.
+      </div>
+
+      <p class="explanation"><strong>Vink hieronder af wat je al gedaan hebt:</strong></p>
+
+      <div class="fix-progress">
+        <div class="fix-bar-wrap"><div class="fix-bar" id="fix-bar"></div></div>
+        <div class="fix-label" id="fix-label">0 van 4 stappen klaar</div>
+      </div>
+
+      <div class="checklist" id="fix-checklist">
+        <div class="check-item" onclick="toggleCheck(this)">
+          <input type="checkbox">
+          <label><strong>Stap 1:</strong> Open Taakbeheer → tabblad "Prestaties" → CPU → controleer of <code>Virtualisatie: Ingeschakeld</code> staat</label>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <input type="checkbox">
+          <label><strong>Stap 2:</strong> Herstart computer → druk F2 / DEL / F10 bij opstarten → zoek "Intel Virtualization Technology" of "AMD-V" → zet op <code>Enabled</code> → opslaan</label>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <input type="checkbox">
+          <label><strong>Stap 3:</strong> Open PowerShell als administrator → typ <code>wsl --install</code> of <code>wsl --update</code> → druk Enter → wacht tot klaar</label>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <input type="checkbox">
+          <label><strong>Stap 4:</strong> Zoek "Windows-onderdelen" → zet aan: <em>Virtual Machine Platform</em> + <em>Windows Subsystem for Linux</em> → herstart → open Docker opnieuw</label>
+        </div>
+      </div>
+
+      <div class="fix-box" style="margin-top:16px;">
+        <strong>✅ Als het werkt zie je:</strong> Docker Desktop opent normaal, onderin staat "Engine running" (groen), RAM en CPU teller bewegen.
+      </div>
+
+      <div class="qa-box">
+        <div class="qa-q">❓ "Welke toets moet ik indrukken bij het opstarten?"</div>
+        <div class="qa-a">Dat hangt van je merk af:<br>
+        • <strong>HP:</strong> F10 of ESC<br>
+        • <strong>Dell:</strong> F2 of F12<br>
+        • <strong>Lenovo:</strong> F1, F2 of de kleine knop naast aan/uitknop<br>
+        • <strong>ASUS:</strong> F2 of DEL<br>
+        • <strong>Acer:</strong> F2 of DEL<br>
+        Je hebt maar 2 seconden na het opstarten — dus snel drukken zodra het scherm zwart wordt.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CODERABBIT ── -->
+  <div class="tool-card" id="coderabbit">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-icon icon-coderabbit">🐰</div>
+      <div class="card-title-wrap">
+        <div class="card-title">CodeRabbit</div>
+        <div class="card-category">AI Kwaliteitscontrole</div>
+      </div>
+      <div class="card-chevron">›</div>
+    </div>
+    <div class="card-body">
+      <div class="metaphor">
+        <strong>Stel je voor:</strong> CodeRabbit is zoals een <em>slimme correctielezer</em> die over mijn schouder meekijkt terwijl ik typ, en beleefd zegt: "Hey, hier staat een foutje — misschien kan dit beter zo?"
+      </div>
+      <p class="explanation">CodeRabbit is een kunstmatige intelligentie die mijn code leest en controleert op foutjes — net een correctielezer bij een boek, maar dan voor computerprogramma's. Hij reageert automatisch als ik nieuwe code instuurt, zonder dat ik hem hoef te vragen.</p>
+      <div class="why-box">
+        <strong>🎯 Waarom voor ForwardJuntos?</strong><br>
+        Omdat ik grotendeels alleen werk. CodeRabbit is mijn tweede paar ogen — altijd beschikbaar, nooit moe, nooit beledigd als ik zijn advies negeer. Zo lever ik kwalitatief sterkere code af, ook zonder een heel team.
+      </div>
+      <div class="qa-box">
+        <div class="qa-q">❓ Ma's vraag: "Kan een computer echt beter zijn dan een mens?"</div>
+        <div class="qa-a">Niet beter, maar sneller bij het vinden van kleine foutjes. CodeRabbit ziet in één seconde 500 regels code — dat kost een mens een uur. Hij is meer een helper dan een vervanger. Het oordeel blijft bij mij.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FORWARDJUNTOS OVERZICHT ── -->
+  <div class="fj-card" id="forwardjuntos">
+    <h2>🌉 ForwardJuntos — Het grotere plaatje</h2>
+    <p class="explanation"><strong>ForwardJuntos</strong> betekent letterlijk "samen vooruit". Het is een platform dat mensen met MS helpt begrijpen wat er in hun zenuwstelsel gebeurt — in gewone taal, met interactieve visualisaties, niet als medisch advies maar als brug naar begrip.</p>
+
+    <ul class="fj-list">
+      <li>🔐 Mijn werk is <strong>veilig</strong>
+        <span class="status status-ok">Twingate ✓</span></li>
+      <li>📦 Mijn project <strong>werkt overal</strong>
+        <span class="status status-fix">Docker — fix nodig</span></li>
+      <li>🐰 Mijn code is <strong>betrouwbaar</strong>
+        <span class="status status-ok">CodeRabbit ✓</span></li>
+      <li>🧠 De <strong>zenuwkaart</strong> is live
+        <span class="status status-ok">GitHub Pages ✓</span></li>
+      <li>🤝 Brightlands <strong>partnership</strong>
+        <span class="status status-soon">Gesprek loopt</span></li>
+      <li>🔬 Wetenschappelijk adviseur
+        <span class="status status-soon">Kreiter 15 juni</span></li>
+    </ul>
+
+    <div class="why-box" style="margin-top:16px;">
+      <strong>💬 Voor ma's moeilijkste vraag: "Waarom doe je dit allemaal zo ingewikkeld?"</strong><br><br>
+      Omdat ik iets wil bouwen dat <strong>echt werkt</strong>, dat <strong>veilig</strong> is voor mensen die hun gezondheidsdata vertrouwen, en waar mensen met MS <strong>op kunnen rekenen</strong>. Deze tools zijn mijn gereedschappen — net zoals een timmerman niet met zijn blote handen een huis bouwt. 🔨
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <h3>❤️ Voor ma</h3>
+    <p class="footer-quote">"Ik bouw dit niet om ingewikkeld te doen. Ik bouw dit omdat ik weet hoe het voelt als je niet begrijpt wat er in je eigen lichaam gebeurt. En ik wil dat niemand dat gevoel hoeft te hebben."</p>
+    <p style="color:#764ba2;font-style:italic;margin-bottom:8px;">— Dominique</p>
+    <div class="footer-emoji">❤️</div>
+    <p class="footer-meta">
+      ForwardJuntos · forwardjuntos.nl · Juni 2026<br>
+      <code>forwardjuntos-voor-ma</code> · Versie 2.0
+    </p>
+  </footer>
+
+</div>
+
+<div class="version">V2.0</div>
+
+<script>
+// ── Card toggle ──
+function toggleCard(header) {
+  const card = header.parentElement;
+  card.classList.toggle('open');
+  // update nav dots
+  const id = card.id;
+  document.querySelectorAll('.prog-step').forEach(s => {
+    s.classList.toggle('active', s.getAttribute('href') === '#' + id);
+  });
+}
+
+// ── Docker fix checklist ──
+function toggleCheck(item) {
+  const cb = item.querySelector('input[type=checkbox]');
+  cb.checked = !cb.checked;
+  item.classList.toggle('checked', cb.checked);
+  updateFixProgress();
+}
+
+function updateFixProgress() {
+  const items = document.querySelectorAll('#fix-checklist .check-item');
+  const done = document.querySelectorAll('#fix-checklist input:checked').length;
+  const total = items.length;
+  const pct = Math.round((done / total) * 100);
+  document.getElementById('fix-bar').style.width = pct + '%';
+  document.getElementById('fix-label').textContent =
+    done === total
+      ? '✅ Alle stappen klaar — probeer Docker opnieuw!'
+      : `${done} van ${total} stappen klaar`;
+}
+
+// ── Scroll nav highlight ──
+const sections = ['twingate','docker','docker-fix','coderabbit','forwardjuntos'];
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 120) current = id;
+  });
+  document.querySelectorAll('.prog-step').forEach(s => {
+    s.classList.toggle('active', s.getAttribute('href') === '#' + current);
+  });
+});
+
+// prevent checkbox double-fire
+document.querySelectorAll('#fix-checklist input').forEach(cb => {
+  cb.addEventListener('click', e => e.stopPropagation());
+  cb.addEventListener('change', updateFixProgress);
+});
+</script>
+</body>
+</html>

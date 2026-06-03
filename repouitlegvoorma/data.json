@@ -1,0 +1,51 @@
+{
+  "project": {
+    "naam": "ForwardJuntos",
+    "betekenis": "Samen vooruit",
+    "maker": "Dominique",
+    "doel": "Mensen helpen begrijpen wat er in hun lichaam gebeurt na een MS-diagnose"
+  },
+  "tools": [
+    {
+      "naam": "Twingate",
+      "emoji": "🔐",
+      "categorie": "Veiligheid",
+      "metafoor": "Een beveiligde sleutel waarmee je vanaf overal veilig bij je thuis-computer kunt",
+      "uitleg": "Twingate bouwt een privé-tunnel tussen jouw laptop en je werk. Alleen jij (en mensen die je vertrouwt) kunnen erin.",
+      "waarom": "Zodat ik veilig onderweg bij mijn project kan, zonder dat anderen mee kunnen kijken.",
+      "ma_vraag": "Is dat niet hetzelfde als een VPN?",
+      "ma_antwoord": "Inderdaad, maar Twingate is slimmer en veiliger. Het opent alleen de deuren die écht open moeten, niet alles tegelijk."
+    },
+    {
+      "naam": "Docker",
+      "emoji": "📦",
+      "categorie": "Verpakking",
+      "metafoor": "Een verhuisdoos waarin al je spullen precies zo zitten als jij wilt",
+      "uitleg": "Docker maakt een afgesloten pakketje van mijn project. Waar het ook draait, het werkt altijd hetzelfde.",
+      "waarom": "Zodat mijn project overal werkt — op mijn laptop, een server, of die van een collega.",
+      "ma_vraag": "Waarom kan dat niet gewoon zonder die doos?",
+      "ma_antwoord": "Omdat elke computer anders is, net als elke keuken anders is ingericht. Docker zorgt dat mijn 'keuken' overal identiek is."
+    },
+    {
+      "naam": "CodeRabbit",
+      "emoji": "🐰",
+      "categorie": "Hulpje",
+      "metafoor": "Een slimme assistent die over je schouder meekijkt",
+      "uitleg": "CodeRabbit is een AI die mijn code leest en controleert op foutjes. Net een correctielezer, maar dan voor computerprogramma's.",
+      "waarom": "Omdat ik alleen werk, en een extra paar ogen helpt me om beter werk af te leveren.",
+      "ma_vraag": "Kan een computer echt beter zijn dan een mens?",
+      "ma_antwoord": "Niet beter, maar sneller bij het vinden van kleine foutjes. Het is meer een helper dan een vervanger."
+    }
+  ],
+  "boodschap_voor_ma": {
+    "vraag": "Waarom doe je dit allemaal zo ingewikkeld?",
+    "antwoord": "Omdat ik iets wil bouwen dat echt werkt, dat veilig is, en waar mensen op kunnen vertrouwen. Deze tools zijn mijn gereedschappen — net zoals een timmerman niet met zijn blote handen een huis bouwt."
+  },
+  "meta": {
+    "taal": "Nederlands",
+    "doelgroep": "Ma",
+    "toon": "Liefdevol, duidelijk, met metaforen",
+    "repo": "forwardjuntos-voor-ma",
+    "versie": "1.0.0"
+  }
+}
